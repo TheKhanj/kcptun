@@ -93,8 +93,8 @@ done
 
 # ARM-5
 #CC=arm-linux-gnueabi-gcc GOOS=linux GOARCH=arm GOARM=5 CGO_ENABLED=1 CGO_CFLAGS="-march=armv5" CGO_CXXFLAGS="-march=armv5" go install std
-CC=arm-linux-gnueabi-gcc CXX=arm-linux-gnueabi-g++ GOOS=linux GOARCH=arm GOARM=5 CGO_ENABLED=1 CGO_CFLAGS="-march=armv5" CGO_CXXFLAGS="-march=armv5" go build -ldflags "$LDFLAGS_LINUX" -o client_linux_arm5 github.com/thekhanj/kcptun/client
-CC=arm-linux-gnueabi-gcc CXX=arm-linux-gnueabi-g++ GOOS=linux GOARCH=arm GOARM=5 CGO_ENABLED=1 CGO_CFLAGS="-march=armv5" CGO_CXXFLAGS="-march=armv5" go build -ldflags "$LDFLAGS_LINUX" -o server_linux_arm5 github.com/thekhanj/kcptun/server
+CC=arm-linux-gnueabi-gcc CXX=arm-linux-gnueabi-g++ GOOS=linux GOARCH=arm GOARM=5 CGO_ENABLED=1 CGO_CFLAGS="-march=armv5te" CGO_CXXFLAGS="-march=armv5" go build -ldflags "$LDFLAGS_LINUX" -o client_linux_arm5 github.com/thekhanj/kcptun/client
+CC=arm-linux-gnueabi-gcc CXX=arm-linux-gnueabi-g++ GOOS=linux GOARCH=arm GOARM=5 CGO_ENABLED=1 CGO_CFLAGS="-march=armv5te" CGO_CXXFLAGS="-march=armv5" go build -ldflags "$LDFLAGS_LINUX" -o server_linux_arm5 github.com/thekhanj/kcptun/server
 if $UPX; then upx -9 client_linux_arm5 server_linux_arm5; fi
 tar -zcf "kcptun-linux-arm5-$VERSION.tar.gz" client_linux_arm5 server_linux_arm5
 $sum "kcptun-linux-arm5-$VERSION.tar.gz"
@@ -110,8 +110,8 @@ $sum "kcptun-linux-arm6-$VERSION.tar.gz"
 # ARM-7
 # ARMS=(7)
 #CC=arm-linux-gnueabihf-gcc GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=1 CGO_CFLAGS="-march=armv7-a" CGO_CXXFLAGS="-march=armv7-a" go install std
-CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=1 CGO_CFLAGS="-march=armv7-a -fPIC" CGO_CXXFLAGS="-march=armv7-a -fPIC" go build -ldflags "$LDFLAGS_LINUX" -o client_linux_arm7 github.com/thekhanj/kcptun/client
-CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=1 CGO_CFLAGS="-march=armv7-a -fPIC" CGO_CXXFLAGS="-march=armv7-a -fPIC" go build -ldflags "$LDFLAGS_LINUX" -o server_linux_arm7 github.com/thekhanj/kcptun/server
+CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=1 CGO_CFLAGS="-march=armv7-a -fPIC -mfpu=vfpv3-d16 -mfloat-abi=hard" CGO_CXXFLAGS="-march=armv7-a -fPIC -mfpu=vfpv3-d16 -mfloat-abi=hard" go build -ldflags "$LDFLAGS_LINUX" -o client_linux_arm7 github.com/thekhanj/kcptun/client
+CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=1 CGO_CFLAGS="-march=armv7-a -fPIC -mfpu=vfpv3-d16 -mfloat-abi=hard" CGO_CXXFLAGS="-march=armv7-a -fPIC -mfpu=vfpv3-d16 -mfloat-abi=hard" go build -ldflags "$LDFLAGS_LINUX" -o server_linux_arm7 github.com/thekhanj/kcptun/server
 if $UPX; then upx -9 client_linux_arm7 server_linux_arm7; fi
 tar -zcf "kcptun-linux-arm7-$VERSION.tar.gz" client_linux_arm7 server_linux_arm7
 $sum "kcptun-linux-arm7-$VERSION.tar.gz"
