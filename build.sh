@@ -49,7 +49,14 @@ docker_build() {
 		docker build -t "$name" -f "$dockerfile" "$ROOT" || return 1
 	fi
 	container="$(docker create "$name" /bin/true)" || return 1
-	docker cp "$container:/build/." ./build
+	local dst="$ROOT/build"
+	if [ "$CGO" = true ]; then
+		dst="$dst/cgo"
+	else
+		dst="$dst/no-cgo"
+	fi
+	mkdir -p "$dst" >/dev/null 2>&1 || true
+	docker cp "$container:/build/." "$dst"
 	ret=$?
 	docker rm "$container" >/dev/null
 
