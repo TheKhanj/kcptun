@@ -16,6 +16,12 @@ RUN apt-get install -y --no-install-recommends \
 			libc6-dev-mipsel-cross libssl-dev libtool libxml2-dev \
 			llvm-dev make mercurial p7zip patch pkg-config swig texinfo \
 			unzip uuid-dev wget xz-utils zip
+RUN apt-get install -y --no-install-recommends \
+			libc6-dev-amd64-cross libc6-dev-amd64-i386-cross
+RUN apt-get install -y --no-install-recommends \
+			libc6-dev-i386-cross  libc6-dev-i386-amd64-cross
+RUN apt-get install -y --no-install-recommends \
+			lib32gcc-14-dev lib32itm1 lib32ubsan1 libc6-i386 libx32atomic1 libx32gomp1 libx32stdc++6 lib32asan8 lib32gcc-s1 lib32quadmath0 libx32gcc-14-dev libx32itm1 libx32ubsan1 lib32atomic1 lib32gomp1 lib32stdc++6 libx32asan8 libx32gcc-s1 libx32quadmath0 libc6-x32
 RUN rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
