@@ -124,17 +124,17 @@ tar -zcf "kcptun-linux-arm64-$VERSION.tar.gz" client_linux_arm64 server_linux_ar
 $sum "kcptun-linux-arm64-$VERSION.tar.gz"
 
 #MIPS32LE
-CC=mipsel-linux-gnu-gcc CXX=mipsel-linux-gnu-g++ GOOS=linux GOARCH=mipsle CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o client_linux_mipsle github.com/thekhanj/kcptun/client
-CC=mipsel-linux-gnu-gcc CXX=mipsel-linux-gnu-g++ GOOS=linux GOARCH=mipsle CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o server_linux_mipsle github.com/thekhanj/kcptun/server
+# CC=mipsel-linux-gnu-gcc CXX=mipsel-linux-gnu-g++ GOOS=linux GOARCH=mipsle CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o client_linux_mipsle github.com/thekhanj/kcptun/client
+# CC=mipsel-linux-gnu-gcc CXX=mipsel-linux-gnu-g++ GOOS=linux GOARCH=mipsle CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o server_linux_mipsle github.com/thekhanj/kcptun/server
 
 #MIPS32
-CC=mips-linux-gnu-gcc CXX=mips-linux-gnu-g++ GOOS=linux GOARCH=mips CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o client_linux_mips github.com/thekhanj/kcptun/client
-CC=mips-linux-gnu-gcc CXX=mips-linux-gnu-g++ GOOS=linux GOARCH=mips CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o server_linux_mips github.com/thekhanj/kcptun/server
+# CC=mips-linux-gnu-gcc CXX=mips-linux-gnu-g++ GOOS=linux GOARCH=mips CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o client_linux_mips github.com/thekhanj/kcptun/client
+# CC=mips-linux-gnu-gcc CXX=mips-linux-gnu-g++ GOOS=linux GOARCH=mips CGO_ENABLED=1 GOMIPS=softfloat go build -ldflags "$LDFLAGS_LINUX" -o server_linux_mips github.com/thekhanj/kcptun/server
 
-if $UPX; then upx -9 client_linux_mips* server_linux_mips*; fi
-tar -zcf "kcptun-linux-mipsle-$VERSION.tar.gz" client_linux_mipsle server_linux_mipsle
-tar -zcf "kcptun-linux-mips-$VERSION.tar.gz" client_linux_mips server_linux_mips
-$sum "kcptun-linux-mipsle-$VERSION.tar.gz"
-$sum "kcptun-linux-mips-$VERSION.tar.gz"
+# if $UPX; then upx -9 client_linux_mips* server_linux_mips*; fi
+# tar -zcf "kcptun-linux-mipsle-$VERSION.tar.gz" client_linux_mipsle server_linux_mipsle
+# tar -zcf "kcptun-linux-mips-$VERSION.tar.gz" client_linux_mips server_linux_mips
+# $sum "kcptun-linux-mipsle-$VERSION.tar.gz"
+# $sum "kcptun-linux-mips-$VERSION.tar.gz"
 
 echo "=== Building Completed ==="
