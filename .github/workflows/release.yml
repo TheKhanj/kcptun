@@ -25,6 +25,10 @@ jobs:
       - name: Build binaries with cgo
         run: ./build.sh --cgo
 
+      - name: Compute tag name
+        id: tag
+        run: echo "name=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+
       - name: Rename cgo tarballs
         run: |
           set -euo pipefail
@@ -47,3 +51,4 @@ jobs:
             build/no-cgo/*.tar.gz
             build/cgo/*.tar.gz
           generate_release_notes: true
+          tag_name: ${{ steps.tag.outputs.name }}
