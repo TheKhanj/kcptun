@@ -1,0 +1,49 @@
+name: Release KCPTUN Binaries
+
+on:
+  push:
+    tags:
+      - "*"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Build binaries without cgo
+        run: ./build.sh
+
+      - name: Build binaries with cgo
+        run: ./build.sh --cgo
+
+      - name: Rename cgo tarballs
+        run: |
+          set -euo pipefail
+          cd build/cgo
+          for f in kcptun-*.tar.gz; do
+            mv "$f" "${f/kcptun-/kcptun-cgo-}"
+          done
+
+      - name: List artifacts
+        run: |
+          echo "=== build/no-cgo ==="
+          ls -1 build/no-cgo
+          echo "=== build/cgo ==="
+          ls -1 build/cgo
+
+      - name: Upload assets to release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            build/no-cgo/*.tar.gz
+            build/cgo/*.tar.gz
+          generate_release_notes: true
